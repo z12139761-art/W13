@@ -344,9 +344,132 @@
         font-size: 1.4rem;
       }
     }
+    /* 頂部導覽列 */
+    .top-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(47, 62, 70, 0.05);
+    }
+
+    .top-nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .top-nav .brand {
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+
+    .top-nav .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .top-nav .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .top-nav .nav-links a:hover,
+    .top-nav .nav-links a.active {
+      background-color: #e8f0ea;
+      color: var(--primary-dark);
+    }
+
+    /* 線上預約表單 */
+    .booking-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #fbfcfb;
+    }
+
+    .booking-btn {
+      background-color: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .booking-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .booking-result {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: #eef4ef;
+      color: var(--primary-dark);
+      display: none;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
+
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">🐾 毛小孩咖啡店</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁</a>
+        <a href="calc.html">費用試算</a>
+        <a href="copy.html">介紹文案</a>
+        <a href="lookup.html">資料查詢</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
   <header>
@@ -496,7 +619,60 @@
         </div>
       </div>
     </section>
+    <section style="margin-top: 40px;">
+      <div class="section-header">
+        <h2 class="section-title">線上預約訂位</h2>
+      </div>
+
+      <div class="booking-card">
+        <form id="bookingForm">
+          <div class="booking-grid">
+            <div class="form-group">
+              <label for="ownerName">飼主稱呼</label>
+              <input type="text" id="ownerName" placeholder="例如：王小明" required>
+            </div>
+            <div class="form-group">
+              <label for="petType">毛孩類型</label>
+              <select id="petType">
+                <option value="小型犬">小型犬</option>
+                <option value="中大型犬">中大型犬</option>
+                <option value="貓咪">貓咪</option>
+                <option value="純喝咖啡（無攜帶毛孩）">純喝咖啡（無攜帶毛孩）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="visitDate">預約日期</label>
+              <input type="date" id="visitDate" required>
+            </div>
+            <div class="form-group">
+              <label for="visitTime">預約時段</label>
+              <select id="visitTime">
+                <option value="10:30">10:30</option>
+                <option value="13:00">13:00</option>
+                <option value="15:00">15:00</option>
+                <option value="17:00">17:00</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="booking-btn">送出預約申請</button>
+          <div id="bookingResult" class="booking-result"></div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('ownerName').value.trim();
+      var pet = document.getElementById('petType').value;
+      var date = document.getElementById('visitDate').value;
+      var time = document.getElementById('visitTime').value;
+      var result = document.getElementById('bookingResult');
+      result.textContent = '✅ 已收到 ' + name + ' 的預約申請（' + date + ' ' + time + '，' + pet + '）！此為示範表單，實際訂位歡迎致電 0900-000-000 或加 LINE @maoxiaohai。';
+      result.style.display = 'block';
+    });
+  </script>
 
   <footer>
     <p>© 毛小孩咖啡店 · 寵物友善咖啡廳</p>

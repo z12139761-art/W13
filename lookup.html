@@ -141,9 +141,63 @@
       font-weight: 500;
       margin-right: 6px;
     }
+    .top-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #dce5de;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(47, 62, 70, 0.05);
+    }
+    .top-nav .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .top-nav .brand {
+      font-weight: 700;
+      color: #354f52;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .top-nav .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .top-nav .nav-links a {
+      text-decoration: none;
+      color: #52635d;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .top-nav .nav-links a:hover,
+    .top-nav .nav-links a.active {
+      background-color: #e8f0ea;
+      color: #354f52;
+    }
   </style>
 </head>
 <body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">🐾 毛小孩咖啡店</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">費用試算</a>
+        <a href="copy.html">介紹文案</a>
+        <a href="lookup.html" class="active">資料查詢</a>
+      </div>
+    </div>
+  </nav>
   <header>
     <div class="container">
       <a href="index.html" class="back-btn">← 回首頁</a>
